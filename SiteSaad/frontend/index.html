@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Saad</title>
+    <!-- Esse link abaixo é o Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+</head>
+<body class="bg-light">
+    <h1 class="d-flex justify-content-center align-items-center">Bem vindo ao site SAAD</h1>
+
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+      <h3 class="text-center mb-4">Login</h3>
+      <form>
+        <div class="mb-3">
+          <label for="ra" class="form-label">Registro Acadêmico (RA)</label>
+          <input type="text" class="form-control" id="ra" placeholder="Digite seu RA">
+        </div>
+        <div class="mb-3">
+          <label for="senha" class="form-label">Senha</label>
+          <input type="password" class="form-control" id="senha" placeholder="Digite sua senha">
+        </div>
+        <div class="d-grid mb-3">
+          <button onclick="login()" class="btn btn-primary">Entrar</button>
+        </div>
+        <div class="text-center">
+          <a href="#" class="text-decoration-none">Esqueci minha senha</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+    <!--Aqui estão os scripts do Firebase -->
+  
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!--Aqui chama a configuração do Firebase -->
+    <script src="firebase.js"></script>
+    <!-- Função de login -->
+    <!-- Aqui tá o código para checar os dados e permitir a entrada do usuario-->
+    <!-- Ele checa com o firebase -->
+    <script>
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+  function login() {
+    const ra = document.getElementById("ra").value;
+    const senha = document.getElementById("senha").value;
+    console.log("Função de login chamada");
+
+    db.collection("usuarios").where("ra", "==", ra).get()
+      .then(snapshot => {
+        if (!snapshot.empty) {
+          const email = snapshot.docs[0].data().email;
+          return auth.signInWithEmailAndPassword(email, senha);
+        } else {
+          throw new Error("RA não encontrado");
+        }
+      })
+      .then(() => {
+        window.location.href = "paginaPrincipal.html";
+      })
+      .catch(error => {
+        alert("Erro: " + error.message);
+      });
+  }
+</script>
+
+
+    <!-- Esse link abaixo é o Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

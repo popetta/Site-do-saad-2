@@ -1,0 +1,53 @@
+:root {
+  --bg-main: #ffffff;
+  --bg-secondary: #b4b4b4;
+  --text-main: #333333;
+  --link-color: #0D74E7;
+  --success: #2DBA4E;
+  --danger: #BD2C00;
+  --highlight: #6E5494;
+}
+
+[data-theme="dark"] {
+  --bg-main: #000000;
+  --bg-secondary: #2B3137;
+  --text-main2:#333333;
+  --text-main: #FAFBFC;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+.header {
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
+}
+
+.text-main {
+  color: var(--text-main);
+}
+
+.btn-custom {
+  background-color: var(--success);
+  border: none;
+  color: white;
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  border: none;
+  color: white;
+}
+
+.btn-outline-light {
+  border: 1px solid var(--text-main);
+  color: var(--text-main);
+  background-color: transparent;
+}
+.card-content {
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
+}
+
